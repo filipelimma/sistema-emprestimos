@@ -11,15 +11,12 @@ Protótipo funcional para TCC: controle de empréstimos de Chromebooks e tablets
 
 ## Como rodar
 
-1. Abra o MySQL e garanta que o usuário `root` esteja sem senha.
+1. Inicie o MySQL e configure as variáveis de ambiente no PowerShell (use a senha local, sem registrá-la no Git):
 
-Caso seu MySQL tenha senha, edite o arquivo:
-
-`src/main/resources/application.properties`
-
-E coloque sua senha na linha:
-
-`spring.datasource.password=SUA_SENHA`
+```powershell
+$env:DB_USER = 'root'
+$env:DB_PASSWORD = 'SUA_SENHA_LOCAL'
+```
 
 2. Abra a pasta do projeto no VS Code.
 
