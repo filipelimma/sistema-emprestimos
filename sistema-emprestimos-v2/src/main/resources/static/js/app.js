@@ -1,0 +1,5 @@
+'use strict';
+document.querySelectorAll('.fillmax').forEach(b=>b.addEventListener('click',()=>{const i=b.parentElement.querySelector('input');i.value=i.max;}));
+document.querySelectorAll('[data-confirm]').forEach(b=>b.addEventListener('click',e=>{if(!confirm(b.dataset.confirm))e.preventDefault();}));
+const add=document.getElementById('add-occ');if(add)add.addEventListener('click',()=>{const list=document.getElementById('occ-list');const fragment=document.getElementById('occ-template').content.cloneNode(true);fragment.querySelector('.remove-occ').addEventListener('click',e=>e.target.closest('.occrow').remove());list.appendChild(fragment);});
+const search=document.getElementById('busca-oc'),status=document.getElementById('status-oc');if(search&&status){const filter=()=>document.querySelectorAll('.oc-card').forEach(c=>c.hidden=!(c.textContent.toLowerCase().includes(search.value.toLowerCase())&&(!status.value||c.dataset.status===status.value)));search.addEventListener('input',filter);status.addEventListener('change',filter);document.getElementById('filtro-oc').addEventListener('submit',e=>e.preventDefault());}
